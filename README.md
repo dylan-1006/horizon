@@ -34,11 +34,7 @@ You can download the latest APK file directly from our [GitHub Releases](https:/
    - Open the downloaded APK file and follow the installation prompts
    - Grant necessary permissions when prompted during first launch
 
-2. **Test Account**
-
-   - For testing purposes, you can use the following credentials:
-     - Email: test@gmail.com
-     - Password: 12345678
+2. **Create an account** in the app, or sign in with Google
 
 3. **Connect Your Fitbit** (Optional)
    - Go to Settings > FitBit Health

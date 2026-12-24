@@ -48,3 +48,6 @@ app.*.map.json
 
 # Environment variables
 .env
+
+# Python environments (recreate from functions/requirements.txt)
+venv/
