@@ -1,11 +1,13 @@
 import 'dart:convert';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:horizon/utils/database_utils.dart';
 import 'package:http/http.dart' as http;
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class FitbitAuthUtils {
   static const String clientId = "23Q7ZV";
-  static const String clientSecret = "1190125792b923fdf6d03f2dc53d5c6c";
+  // shortcut: .env ships inside the app, move the token exchange to the backend before a real release
+  static String get clientSecret => dotenv.get('FITBIT_CLIENT_SECRET');
   static const String tokenUrl = "https://api.fitbit.com/oauth2/token";
 
   static Future<DateTime> getFirebaseTime() async {
@@ -62,7 +64,6 @@ class FitbitAuthUtils {
       );
 
       if (response.statusCode == 200) {
-        print(response.body);
         var data = jsonDecode(response.body);
         String newAccessToken = data["access_token"];
         String newRefreshToken = data["refresh_token"];

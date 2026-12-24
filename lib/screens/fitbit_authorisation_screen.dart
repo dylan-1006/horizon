@@ -12,6 +12,7 @@ import 'package:horizon/screens/home_screen.dart';
 import 'package:horizon/screens/loading_screen.dart';
 import 'package:horizon/screens/settings_profile_screen.dart';
 import 'package:horizon/utils/database_utils.dart';
+import 'package:horizon/utils/fitbit_auth_utils.dart';
 import 'package:horizon/utils/navigation_utils.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:http/http.dart' as http;
@@ -78,8 +79,7 @@ class _FitbitAuthorisationScreenState extends State<FitbitAuthorisationScreen> {
   }
 
   Future<void> exchangeAuthorizationCodeForToken(String authCode) async {
-    String clientSecret = "1190125792b923fdf6d03f2dc53d5c6c";
-    String credentials = "$clientId:$clientSecret";
+    String credentials = "$clientId:${FitbitAuthUtils.clientSecret}";
     String encodedCredentials = base64Encode(utf8.encode(credentials));
     final response = await http.post(
       Uri.parse(tokenUrl),
@@ -100,10 +100,6 @@ class _FitbitAuthorisationScreenState extends State<FitbitAuthorisationScreen> {
       final Map<String, dynamic> responseData = jsonDecode(response.body);
       String accessToken = responseData["access_token"];
       String refreshToken = responseData["refresh_token"];
-      print(responseData);
-
-      print("Access Token: $accessToken");
-      print("Refresh Token: $refreshToken");
       await fetchUserData();
       await DatabaseUtils.updateDocument("users", userId, {
         "isFitBitAuthorised": true,

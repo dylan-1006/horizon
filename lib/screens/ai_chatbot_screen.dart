@@ -63,7 +63,6 @@ class _AIChatbotScreenState extends State<AIChatbotScreen> {
   Future<void> getAIResponse(String userInput) async {
     setState(() => isLoading = true);
     final url = Uri.parse('https://api.openai.com/v1/chat/completions');
-    print("API Key: ${dotenv.env['OPENAI_API_KEY']}");
 
     // Build the message history for the API request
     List<Map<String, String>> messageHistory = [
