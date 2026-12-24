@@ -103,7 +103,7 @@ For more details, please review our Privacy Policy and Terms & Conditions in the
    flutter pub get
    ```
 
-4. Create a .env file in the root directory with your Firebase and Fitbit API credentials
+4. Create a `.env` file in the root directory containing `OPENAI_API_KEY` and `FITBIT_CLIENT_SECRET`
 
 5. Run the app:
    ```
