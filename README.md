@@ -11,6 +11,10 @@ Horizon is a mobile application designed to help users monitor and manage their 
 - **Privacy-Focused**: Your data is protected with industry-standard encryption protocols
 - **User-Friendly Interface**: Clean, intuitive design for a seamless user experience
 
+## Model evaluation
+
+Random Forest trained on the [LifeSnaps dataset](https://www.kaggle.com/datasets/skywescar/lifesnaps-fitbit-dataset) (71 participants) and evaluated on 1,392 records: 89% accuracy. Always predicting "anxiety" would score 83%, because most records are labelled anxious. The model finds 96% of anxious records and 56% of calm ones.
+
 ## Download
 
 [![Download APK](https://img.shields.io/github/v/release/dylan-1006/horizon?color=blue&label=Download&logo=android)](https://github.com/dylan-1006/horizon/releases/latest)
